@@ -1,0 +1,46 @@
+{% extends "base.html"%}
+
+{% block content %}
+
+<form  method="POST">
+
+<input type="text" name="name" required placeholder="enter student name"> <br>
+<input type="text" name="faculty" required placeholder="enter student faculty"> <br>
+<button type="submit">add</button>
+
+</form>
+<h3>list of students</h3>
+{% if students %}
+<center>
+<table border="1" cellpadding="8" cellspacing="0">
+ <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Faculty</th>
+    </tr>
+ </thead>
+ <tbody>
+    {% for student in students%}
+    <tr>
+        <td>{{loop.index}}</td>
+        <td>{{student.name}}</td>
+        <td>{{student.faculty}}</td>
+    </tr>
+    
+    {% endfor%}
+ </tbody>
+
+</table>
+
+
+</center>
+{% else%}
+<p>no students found</p>
+
+
+{% endif%}
+
+
+
+{% endblock%}
